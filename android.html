@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Water Eject for Android - Remove water from your Android phone speaker in seconds with our free sound tool.">
+    <meta name="keywords" content="water eject, android water removal, speaker water removal, android speaker fix, water damage android">
+    <meta name="author" content="Water Eject Team">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0a0a0f">
+    
+    <title>Water Eject for Android - Remove Water from Phone Speakers</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <script src="shortcut-data.js" defer></script>
+</head>
+<body>
+    <!-- Header/Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="/" class="nav-logo">
+                    <img src="images/logo.svg" alt="Water Eject Logo">
+                    <span>Water Eject</span>
+                </a>
+                <div class="nav-links">
+                    <a href="index.html#home">Home</a>
+                    <a href="index.html#about">About</a>
+                    <a href="index.html#features">Features</a>
+                    <a href="index.html#how-to-add">How to Add</a>
+                    <a href="index.html#shortcut-download">Shortcut</a>
+                    <a href="index.html#screenshots">Screenshots</a>
+                    <a href="index.html#faq">FAQ</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Android Player Section -->
+    <section class="android-player" id="android-player">
+        <div class="tech-circles player-circles">
+            <div class="circle circle-1"></div>
+            <div class="circle circle-2"></div>
+            <div class="circle circle-3"></div>
+        </div>
+        <div class="container">
+            <h1>Water Eject <span class="highlight">for Android</span></h1>
+            <p class="android-intro">Remove water from your Android phone speakers with our free web-based sound tool. No app installation required!</p>
+            
+            <div class="futuristic-player">
+                <div class="player-content">
+                    <div class="player-card">
+                        <div class="card-glow"></div>
+                        
+                        <!-- Player Controls - Moved above How to use -->
+                        <div class="player-controls">
+                            <div class="player-status">
+                                <div class="status-label">Status: <span id="statusText">Ready</span></div>
+                            </div>
+                            <div class="player-buttons">
+                                <button id="playButton" class="play-button">
+                                    <div class="button-glow"></div>
+                                    <span>💨 Start Water Ejection</span>
+                                </button>
+                                <button id="stopButton" class="stop-button" disabled>
+                                    <span>🛑 Stop</span>
+                                </button>
+                            </div>
+                            <div class="player-progress">
+                                <div id="progressBar" class="progress-bar">
+                                    <div id="progressFill" class="progress-fill"></div>
+                                </div>
+                                <div id="timer" class="timer">0:00 / 0:15</div>
+                            </div>
+                        </div>
+                        
+                        <hr class="section-divider">
+                        
+                        <!-- How to use section - Now below player controls -->
+                        <div class="player-instructions">
+                            <h3>How to use:</h3>
+                            <ol>
+                                <li>Turn your volume up to maximum</li>
+                                <li>Place your phone speaker-side down</li>
+                                <li>Press the "Start Water Ejection" button</li>
+                                <li>Follow the on-screen status instructions</li>
+                                <li>Gently tap the back of your phone when prompted</li>
+                                <li>The process takes about 50 seconds to complete</li>
+                                <li>Press "Stop" when done or run again if needed</li>
+                            </ol>
+                        </div>
+                        
+                        <audio id="waterEjectSound" preload="auto">
+                            <source src="audio/tone.mp3" type="audio/mpeg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                    <div class="player-info">
+                        <div class="info-header">
+                            <div class="info-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                                </svg>
+                            </div>
+                            <h3>How it works</h3>
+                        </div>
+                        <p id="android-player-description">This tool plays a specific low-frequency sound (around 165 Hz) that creates vibrations in your phone's speaker. These vibrations help dislodge water droplets and dust particles that might be trapped in the speaker grille.</p>
+                        <p>The sound will play continuously in a loop until you pause or stop it. This continuous vibration is more effective at removing stubborn water than a single cycle.</p>
+                        <p>The sound is completely safe for your device and works similarly to the water ejection feature found on some smartwatches.</p>
+                        <div class="player-tips">
+                            <div class="tips-header">
+                                <div class="tips-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                                        <path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7zm2.85 11.1l-.85.6V16h-4v-2.3l-.85-.6C7.8 12.16 7 10.63 7 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.63-.8 3.16-2.15 4.1z"/>
+                                    </svg>
+                                </div>
+                                <h4>Tips for best results:</h4>
+                            </div>
+                            <ul>
+                                <li>Make sure your volume is at maximum</li>
+                                <li>Place your phone with the speaker facing down</li>
+                                <li>You may need to run the sound multiple times for stubborn water</li>
+                                <li>Gently tap the back of your phone while the sound plays</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="frequency-visualizer">
+                <div class="frequency-label" id="android-frequency">165</div>
+                <div class="frequency-wave">
+                    <div class="wave-line"></div>
+                </div>
+                <div class="frequency-info">Optimal frequency for water ejection</div>
+            </div>
+            
+            <!-- Version Info -->
+            <div class="version-info">
+                <div class="version-badge">
+                    <span>Version: <span id="android-version">1.0.0</span></span>
+                </div>
+                <div class="update-date">
+                    <span>Last Updated: <span id="android-last-updated">June 2025</span></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section class="comparison">
+        <div class="container">
+            <h2>Choose Your <span class="highlight">Platform</span></h2>
+            <div class="comparison-content">
+                <div class="comparison-card android-card">
+                    <div class="comparison-header">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="48" height="48">
+                            <path d="M6 18c0 .55.45 1 1 1h1v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h2v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h1c.55 0 1-.45 1-1V8H6v10zM3.5 8C2.67 8 2 8.67 2 9.5v7c0 .83.67 1.5 1.5 1.5S5 17.33 5 16.5v-7C5 8.67 4.33 8 3.5 8zm17 0c-.83 0-1.5.67-1.5 1.5v7c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-7c0-.83-.67-1.5-1.5-1.5zm-4.97-5.84l1.3-1.3c.2-.2.2-.51 0-.71-.2-.2-.51-.2-.71 0l-1.48 1.48C13.85 1.23 12.95 1 12 1c-.96 0-1.86.23-2.66.63L7.85.15c-.2-.2-.51-.2-.71 0-.2.2-.2.51 0 .71l1.31 1.31C6.97 3.26 6 5.01 6 7h12c0-1.99-.97-3.75-2.47-4.84zM10 5H9V4h1v1zm5 0h-1V4h1v1z"/>
+                        </svg>
+                        <h3>Android</h3>
+                    </div>
+                    <ul class="comparison-features">
+                        <li>Web-based solution</li>
+                        <li>No installation required</li>
+                        <li>Works on any Android device</li>
+                        <li>Instant access</li>
+                        <li>Works in any browser</li>
+                    </ul>
+                    <a href="#android-player" class="button">Use Web Player</a>
+                </div>
+                <div class="comparison-card iphone-card">
+                    <div class="comparison-header">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="48" height="48">
+                            <path d="M16 1H8C6.34 1 5 2.34 5 4v16c0 1.66 1.34 3 3 3h8c1.66 0 3-1.34 3-3V4c0-1.66-1.34-3-3-3zm-2 20h-4v-1h4v1zm3.25-3H6.75V4h10.5v14z"/>
+                        </svg>
+                        <h3>iPhone</h3>
+                    </div>
+                    <ul class="comparison-features">
+                        <li>iOS Shortcut</li>
+                        <li>One-tap activation</li>
+                        <li>Siri integration</li>
+                        <li>Add to home screen</li>
+                        <li>Works offline</li>
+                    </ul>
+                    <a href="index.html#shortcut-download" class="button">Get Shortcut</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="tech-circles footer-circles">
+            <div class="circle circle-1"></div>
+            <div class="circle circle-2"></div>
+            <div class="circle circle-3"></div>
+        </div>
+        <div class="container">
+            <div class="footer-logo">
+                <div class="footer-logo-wrapper">
+                    <img src="images/logo.svg" alt="Water Eject">
+                    <span class="footer-title">Water Eject</span>
+                </div>
+                <p>Remove water from iPhone speakers using sound frequencies. Quick, safe, and effective solution for water-damaged devices.</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="Twitter"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 5.8c-.7.3-1.5.5-2.4.6.8-.5 1.5-1.3 1.8-2.3-.8.5-1.7.8-2.6 1-.7-.8-1.8-1.3-3-1.3-2.3 0-4.1 1.8-4.1 4 0 .3 0 .6.1.9-3.4-.2-6.4-1.8-8.4-4.2-.4.6-.6 1.3-.6 2 0 1.4.7 2.6 1.8 3.3-.7 0-1.3-.2-1.9-.5v.1c0 2 1.4 3.6 3.3 4-.3.1-.7.1-1.1.1-.3 0-.5 0-.8-.1.5 1.6 2 2.8 3.8 2.8-1.4 1.1-3.2 1.8-5.1 1.8-.3 0-.7 0-1-.1 1.8 1.2 4 1.8 6.3 1.8 7.5 0 11.7-6.3 11.7-11.7v-.5c.8-.6 1.5-1.3 2-2.1z" fill="currentColor"/></svg></a>
+                    <a href="#" aria-label="GitHub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.22.66-.48v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0012 2z" fill="currentColor"/></svg></a>
+                    <a href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2c2.717 0 3.056.01 4.122.06 1.065.05 1.79.217 2.428.465.66.254 1.216.598 1.772 1.153.509.5.902 1.105 1.153 1.772.247.637.415 1.363.465 2.428.047 1.066.06 1.405.06 4.122 0 2.717-.01 3.056-.06 4.122-.05 1.065-.218 1.79-.465 2.428a4.883 4.883 0 01-1.153 1.772c-.5.508-1.105.902-1.772 1.153-.637.247-1.363.415-2.428.465-1.066.047-1.405.06-4.122.06-2.717 0-3.056-.01-4.122-.06-1.065-.05-1.79-.218-2.428-.465a4.91 4.91 0 01-1.772-1.153 4.904 4.904 0 01-1.153-1.772c-.247-.637-.415-1.363-.465-2.428C2.013 15.056 2 14.717 2 12c0-2.717.01-3.056.06-4.122.05-1.066.217-1.79.465-2.428.247-.67.642-1.276 1.153-1.772a4.91 4.91 0 011.772-1.153c.637-.247 1.362-.415 2.428-.465C8.944 2.013 9.283 2 12 2zm0 5a5 5 0 100 10 5 5 0 000-10zm0 8.25a3.25 3.25 0 110-6.5 3.25 3.25 0 010 6.5zm5.25-9.25a1.25 1.25 0 100 2.5 1.25 1.25 0 000-2.5z" fill="currentColor"/></svg></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <div class="container">
+                <p><span class="copyright-symbol">&copy;</span> 2025 Water Eject</p>
+                <div class="footer-links-mini">
+                    <a href="privacy-policy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms & Conditions</a>
+                    <a href="contact.html">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top button -->
+    <a href="#android-player" class="back-to-top">
+        <span class="arrow">↑</span>
+    </a>
+
+    <script src="script.js"></script>
+    <script>
+        // Audio player functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const audio = document.getElementById('waterEjectSound');
+            const playButton = document.getElementById('playButton');
+            const stopButton = document.getElementById('stopButton');
+            const progressFill = document.getElementById('progressFill');
+            const timer = document.getElementById('timer');
+            const statusText = document.getElementById('statusText');
+            
+            // Set audio to loop
+            audio.loop = true;
+            
+            // Format time in MM:SS format
+            function formatTime(seconds) {
+                const minutes = Math.floor(seconds / 60);
+                seconds = Math.floor(seconds % 60);
+                return `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+            }
+            
+            // Reset player
+            function resetPlayer() {
+                audio.pause();
+                audio.currentTime = 0;
+                playButton.innerHTML = `
+                    <div class="button-glow"></div>
+                    <span>💨 Start Water Ejection</span>
+                `;
+                stopButton.disabled = true;
+                statusText.textContent = 'Ready';
+                progressFill.style.width = '0%';
+                timer.textContent = 'Ready to start';
+                timer.className = 'timer';
+            }
+            
+            // Play/pause toggle
+            playButton.addEventListener('click', function() {
+                if (audio.paused) {
+                    // Start playing in loop mode
+                    audio.play();
+                    playButton.innerHTML = `
+                        <div class="button-glow"></div>
+                        <span>⏸️ Pause</span>
+                    `;
+                    stopButton.disabled = false;
+                    statusText.textContent = 'Ejecting Water (Loop Mode)...';
+                    timer.textContent = 'Starting water ejection...';
+                    
+                    // Start the status update timer
+                    startStatusUpdates();
+                } else {
+                    // Pause the audio
+                    audio.pause();
+                    playButton.innerHTML = `
+                        <div class="button-glow"></div>
+                        <span>▶️ Resume</span>
+                    `;
+                    statusText.textContent = 'Paused';
+                    timer.textContent = 'Paused - Resume to continue';
+                }
+            });
+            
+            // Status update timer
+            let statusTimer = null;
+            let startTime = 0;
+            
+            function startStatusUpdates() {
+                // Clear any existing timer
+                if (statusTimer) {
+                    clearInterval(statusTimer);
+                }
+                
+                startTime = Date.now();
+                
+                statusTimer = setInterval(function() {
+                    if (audio.paused) return;
+                    
+                    const elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
+                    let percent = 0;
+                    let statusMessage = '';
+                    let stageNumber = 1;
+                    
+                    if (elapsedSeconds < 10) {
+                        percent = (elapsedSeconds / 10) * 30;
+                        stageNumber = 1;
+                        statusMessage = 'Stage 1: Starting process... Keep volume at maximum';
+                    } else if (elapsedSeconds < 20) {
+                        percent = 30 + ((elapsedSeconds - 10) / 10) * 20;
+                        stageNumber = 2;
+                        statusMessage = 'Stage 2: 50% - Water should be moving now. Keep phone face down';
+                    } else if (elapsedSeconds < 30) {
+                        percent = 50 + ((elapsedSeconds - 20) / 10) * 20;
+                        stageNumber = 3;
+                        statusMessage = 'Stage 3: 70% - Try gently tapping the back of your phone';
+                    } else if (elapsedSeconds < 50) {
+                        percent = 70 + ((elapsedSeconds - 30) / 20) * 20;
+                        stageNumber = 4;
+                        statusMessage = 'Stage 4: 90% - Almost done. Check if water is ejected';
+                    } else {
+                        percent = 100;
+                        stageNumber = 5;
+                        statusMessage = 'Complete! Stop or run again if needed';
+                    }
+                    
+                    progressFill.style.width = `${percent}%`;
+                    timer.textContent = statusMessage;
+                    timer.className = `timer stage-${stageNumber}`;
+                    
+                    // Update the main status text with more specific instructions
+                    if (elapsedSeconds < 10) {
+                        statusText.textContent = 'Starting Ejection...';
+                    } else if (elapsedSeconds < 30) {
+                        statusText.textContent = 'Ejecting Water...';
+                    } else if (elapsedSeconds < 50) {
+                        statusText.textContent = 'Final Stage';
+                    } else {
+                        statusText.textContent = 'Cycle Complete';
+                    }
+                    
+                }, 1000);
+            }
+            
+            // Update progress as audio plays
+            audio.addEventListener('timeupdate', function() {
+                // We're using our custom status updates instead
+            });
+            
+            // When a loop cycle completes
+            audio.addEventListener('loop', function() {
+                // Update status to show we're continuing in loop mode
+                statusText.textContent = 'Continuing Water Ejection...';
+            });
+            
+            // Stop button functionality - completely stops the audio
+            stopButton.addEventListener('click', function() {
+                if (statusTimer) {
+                    clearInterval(statusTimer);
+                    statusTimer = null;
+                }
+                resetPlayer();
+                statusText.textContent = 'Stopped';
+                timer.textContent = 'Ready to start';
+                setTimeout(() => {
+                    statusText.textContent = 'Ready';
+                }, 2000);
+            });
+            
+            // Handle audio loading errors
+            audio.addEventListener('error', function() {
+                statusText.textContent = 'Error loading audio';
+                playButton.disabled = true;
+                timer.textContent = 'Error loading audio file';
+            });
+            
+            // Make sure audio is loaded
+            audio.addEventListener('canplaythrough', function() {
+                playButton.disabled = false;
+                timer.textContent = 'Ready to start';
+            });
+            
+            // Handle page visibility changes to improve mobile experience
+            document.addEventListener('visibilitychange', function() {
+                if (document.hidden && !audio.paused) {
+                    // Optionally pause when switching away from the page
+                    // audio.pause();
+                    // statusText.textContent = 'Paused (background)';
+                }
+            });
+        });
+    </script>
+</body>
+</html> 
