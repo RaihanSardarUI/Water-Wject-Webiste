@@ -1,0 +1,8 @@
+# Redirect www to non-www (only applied in production)
+/index.html / 301
+
+# Handle clean URLs
+/*.html /:splat 301
+
+# Serve index.html for SPA routing
+/* /index.html 200 

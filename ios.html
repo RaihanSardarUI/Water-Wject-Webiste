@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Water Eject for iOS - Get the official iOS Shortcut to remove water from your iPhone speakers instantly. One-tap activation with Siri integration.">
+    <meta name="keywords" content="water eject ios, iphone water removal, ios shortcut, speaker water removal, iphone speaker fix">
+    <meta name="author" content="Water Eject Team">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0a0a0f">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://watereject.com.co/ios.html">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://watereject.com.co/ios.html">
+    <meta property="og:title" content="Water Eject for iOS - Official iPhone Shortcut">
+    <meta property="og:description" content="Get the official iOS Shortcut to remove water from your iPhone speakers instantly. One-tap activation with Siri integration.">
+    <meta property="og:image" content="https://watereject.com.co/images/Water-Eject-Banner.webp">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://watereject.com.co/ios.html">
+    <meta property="twitter:title" content="Water Eject for iOS - Official iPhone Shortcut">
+    <meta property="twitter:description" content="Get the official iOS Shortcut to remove water from your iPhone speakers instantly. One-tap activation with Siri integration.">
+    <meta property="twitter:image" content="https://watereject.com.co/images/Water-Eject-Banner.webp">
+    
+    <title>Water Eject for iOS - Official iPhone Shortcut</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    
+    <!-- Inline CSS for iOS Page -->
+    <style>
+        /* iOS Page Specific Styles */
+        .shortcut-download {
+            background: linear-gradient(135deg, rgba(10, 10, 15, 0.95) 0%, rgba(15, 15, 25, 0.98) 100%);
+            padding: 200px 0 80px;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shortcut-hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 2.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .shortcut-icon-container {
+            position: relative;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .shortcut-icon-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 140px;
+            height: 140px;
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse-glow 3s ease-in-out infinite alternate;
+            z-index: 1;
+        }
+
+        .shortcut-icon {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(6, 182, 212, 0.2));
+            border: 3px solid rgba(14, 165, 233, 0.4);
+            border-radius: 24px;
+            backdrop-filter: blur(15px);
+            transition: all 0.4s ease;
+            z-index: 2;
+            box-shadow: 
+                0 15px 35px rgba(0, 0, 0, 0.2),
+                0 0 20px rgba(14, 165, 233, 0.3),
+                inset 0 1px 2px rgba(255, 255, 255, 0.1);
+        }
+
+        .shortcut-icon:hover {
+            transform: translateY(-5px) scale(1.05);
+            border-color: rgba(14, 165, 233, 0.7);
+            box-shadow: 
+                0 20px 45px rgba(0, 0, 0, 0.3),
+                0 0 30px rgba(14, 165, 233, 0.5),
+                inset 0 1px 2px rgba(255, 255, 255, 0.2);
+        }
+
+        .shortcut-icon img {
+            filter: drop-shadow(0 0 10px rgba(14, 165, 233, 0.6));
+            transition: all 0.3s ease;
+        }
+
+        .shortcut-icon:hover img {
+            filter: drop-shadow(0 0 15px rgba(14, 165, 233, 0.8));
+            transform: scale(1.1);
+        }
+
+        .shortcut-badge {
+            position: absolute;
+            top: -12px;
+            right: -12px;
+            background: linear-gradient(135deg, #0ea5e9, #06b6d4);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            box-shadow: 
+                0 4px 15px rgba(14, 165, 233, 0.4),
+                0 0 10px rgba(14, 165, 233, 0.3);
+            z-index: 3;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .shortcut-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .shortcut-header h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff 30%, #0ea5e9);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            text-shadow: 0 5px 30px rgba(14, 165, 233, 0.2);
+        }
+
+        .shortcut-header h1 .highlight {
+            position: relative;
+            color: #0ea5e9;
+            -webkit-text-fill-color: #0ea5e9;
+            animation: pulse-highlight 3s infinite alternate;
+        }
+
+        .shortcut-tagline {
+            font-size: 1.3rem;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+            letter-spacing: 0.3px;
+        }
+
+
+
+        .shortcut-download-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .shortcut-download-btn {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem 3rem;
+            background: linear-gradient(135deg, #0ea5e9, #06b6d4);
+            color: white;
+            text-decoration: none;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.4s ease;
+            overflow: hidden;
+            box-shadow: 
+                0 15px 35px rgba(14, 165, 233, 0.3),
+                0 0 20px rgba(14, 165, 233, 0.2);
+            min-width: 280px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .shortcut-download-btn:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 
+                0 20px 45px rgba(14, 165, 233, 0.4),
+                0 0 30px rgba(14, 165, 233, 0.3);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .button-content {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            z-index: 2;
+            position: relative;
+        }
+
+        .button-icon {
+            font-size: 1.5rem;
+            animation: bounce 2.5s ease-in-out infinite;
+            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.3));
+        }
+
+        .button-text {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+        }
+
+        .button-main {
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .button-sub {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        .shortcut-compatibility {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .compatibility-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 0.4rem 0.8rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .compatibility-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .compatibility-icon {
+            font-size: 1.1rem;
+            filter: drop-shadow(0 0 5px rgba(14, 165, 233, 0.4));
+        }
+
+        .shortcut-stats {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2.5rem;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(14, 165, 233, 0.2);
+            border-radius: 25px;
+            backdrop-filter: blur(20px);
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.2),
+                inset 0 1px 2px rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-item {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #0ea5e9;
+            margin-bottom: 0.3rem;
+            background: linear-gradient(135deg, #0ea5e9, #06b6d4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 10px rgba(14, 165, 233, 0.3));
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.7);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .stat-divider {
+            width: 2px;
+            height: 50px;
+            background: linear-gradient(to bottom, transparent, rgba(14, 165, 233, 0.3), transparent);
+            border-radius: 1px;
+        }
+
+        /* Animations */
+        @keyframes pulse-glow {
+            0% {
+                opacity: 0.4;
+                transform: translate(-50%, -50%) scale(0.95);
+            }
+            100% {
+                opacity: 0.8;
+                transform: translate(-50%, -50%) scale(1.05);
+            }
+        }
+
+        @keyframes pulse-highlight {
+            0% {
+                text-shadow: 0 0 10px rgba(14, 165, 233, 0.5);
+            }
+            100% {
+                text-shadow: 0 0 20px rgba(14, 165, 233, 0.8), 0 0 30px rgba(14, 165, 233, 0.4);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-4px);
+            }
+            60% {
+                transform: translateY(-2px);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .shortcut-download {
+                padding: 220px 0 60px;
+            }
+            
+            .shortcut-hero {
+                margin-bottom: 2rem;
+            }
+            
+            .shortcut-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .shortcut-tagline {
+                font-size: 1.1rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.6rem;
+                max-width: 280px;
+                margin-bottom: 1.5rem;
+                padding: 0.8rem;
+                border-radius: 16px;
+            }
+            
+            .feature-item {
+                padding: 0.8rem 0.4rem;
+                border-radius: 12px;
+            }
+            
+            .feature-icon-wrapper {
+                width: 32px;
+                height: 32px;
+                border-radius: 10px;
+                margin-bottom: 0.6rem;
+            }
+            
+            .feature-icon-wrapper svg {
+                width: 16px;
+                height: 16px;
+            }
+            
+            .feature-text {
+                font-size: 0.65rem;
+            }
+            
+            .shortcut-download-btn {
+                padding: 1.2rem 2.5rem;
+                min-width: 250px;
+                font-size: 1.1rem;
+            }
+            
+            .shortcut-compatibility {
+                gap: 0.8rem;
+            }
+            
+            .compatibility-item {
+                padding: 0.3rem 0.6rem;
+                font-size: 0.75rem;
+            }
+            
+            .shortcut-stats {
+                gap: 1.5rem;
+                padding: 1.5rem;
+                flex-wrap: wrap;
+            }
+            
+            .stat-number {
+                font-size: 1.8rem;
+            }
+            
+            .stat-divider {
+                width: 40px;
+                height: 2px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .shortcut-download {
+                padding: 240px 0 50px;
+            }
+            
+            .shortcut-icon {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .shortcut-icon img {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .shortcut-header h1 {
+                font-size: 2rem;
+            }
+            
+            .shortcut-tagline {
+                font-size: 1rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.5rem;
+                max-width: 240px;
+                margin-bottom: 1.2rem;
+                padding: 0.6rem;
+                border-radius: 12px;
+            }
+            
+            .feature-item {
+                padding: 0.6rem 0.3rem;
+                border-radius: 10px;
+            }
+            
+            .feature-icon-wrapper {
+                width: 28px;
+                height: 28px;
+                border-radius: 8px;
+                margin-bottom: 0.4rem;
+            }
+            
+            .feature-icon-wrapper svg {
+                width: 14px;
+                height: 14px;
+            }
+            
+            .feature-text {
+                font-size: 0.6rem;
+            }
+            
+            .shortcut-download-btn {
+                padding: 1rem 2rem;
+                min-width: 220px;
+                font-size: 1rem;
+            }
+            
+            .button-main {
+                font-size: 1.1rem;
+            }
+            
+            .button-sub {
+                font-size: 0.8rem;
+            }
+            
+            .shortcut-compatibility {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .shortcut-stats {
+                flex-direction: column;
+                gap: 1.5rem;
+                padding: 1.2rem;
+            }
+            
+            .stat-divider {
+                display: none;
+            }
+        }
+    </style>
+    
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Water Eject for iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "iOS 13+",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Water Eject for iOS is a free iOS shortcut that removes water from your iPhone speakers using low-frequency sound waves, similar to the Apple Watch water ejection feature.",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "ratingCount": "1250"
+      }
+    }
+    </script>
+    
+    <script src="shortcut-data.js" defer></script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2572678988750213"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- Header/Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="/" class="nav-logo">
+                    <img src="images/logo.svg" alt="Water Eject Logo">
+                    <span>Water Eject</span>
+                </a>
+                <div class="nav-links">
+                    <a href="index.html#home">Home</a>
+                    <a href="index.html#about">About</a>
+                    <a href="index.html#features">Features</a>
+                    <a href="index.html#how-to-add">How to Add</a>
+                    <a href="ios.html">iOS Shortcut</a>
+                    <a href="android.html">Android</a>
+                    <a href="index.html#screenshots">Screenshots</a>
+                    <a href="index.html#faq">FAQ</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- iOS Shortcut Download Page -->
+    <section class="shortcut-download" id="shortcut-download">
+        <div class="container">
+            <div class="shortcut-hero">
+                <div class="shortcut-icon-container">
+                    <div class="shortcut-icon-glow"></div>
+                    <div class="shortcut-icon">
+                        <img src="images/logo.svg" alt="Water Eject Logo" width="48" height="48">
+                    </div>
+                    <div class="shortcut-badge">iOS</div>
+                </div>
+                
+                <div class="shortcut-header">
+                    <h1>Water <span class="highlight">Eject</span> for iOS</h1>
+                    <p class="shortcut-tagline">Official iOS Shortcut to remove water from your iPhone speakers instantly</p>
+                </div>
+                
+
+            </div>
+            
+            <div class="shortcut-download-area">
+                <a href="https://www.icloud.com/shortcuts/example" class="shortcut-download-btn shortcut-download-button">
+                    <div class="button-content">
+                        <span class="button-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 15V3M12 15L8 11M12 15L16 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M2 17L2.621 19.485C2.72915 19.9177 2.97882 20.3018 3.33033 20.5763C3.68184 20.8508 4.11501 20.9999 4.561 21H19.439C19.885 20.9999 20.3182 20.8508 20.6697 20.5763C21.0212 20.3018 21.2708 19.9177 21.379 19.485L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <div class="button-text">
+                            <span class="button-main">Add to Shortcuts</span>
+                            <span class="button-sub">Free Download</span>
+                        </div>
+                    </div>
+                </a>
+                
+                <div class="shortcut-compatibility">
+                    <div class="compatibility-item">
+                        <span class="compatibility-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M16 1H8C6.34 1 5 2.34 5 4v16c0 1.66 1.34 3 3 3h8c1.66 0 3-1.34 3-3V4c0-1.66-1.34-3-3-3zm-2 20h-4v-1h4v1zm3.25-3H6.75V4h10.5v14z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <span>iPhone (iOS 13+)</span>
+                    </div>
+                    <div class="compatibility-item">
+                        <span class="compatibility-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="4" y="2" width="16" height="20" rx="2" ry="2" stroke="currentColor" stroke-width="2"/>
+                                <line x1="12" y1="18" x2="12.01" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <span>iPad (iPadOS 13+)</span>
+                    </div>
+                    <div class="compatibility-item">
+                        <span class="compatibility-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="2"/>
+                                <polyline points="12,9 12,12 13.5,13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M16.51 17.35L18.31 19.54" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M16.51 6.65L18.31 4.46" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <span>Apple Watch</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="shortcut-stats">
+                <div class="stat-item">
+                    <div class="stat-number">15s</div>
+                    <div class="stat-label">Process Time</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <div class="stat-number">4.9</div>
+                    <div class="stat-label">Rating</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Safe</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <div class="stat-number">12KB</div>
+                    <div class="stat-label">Size</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tech-particles shortcut-particles">
+            <div class="particle particle-1"></div>
+            <div class="particle particle-2"></div>
+            <div class="particle particle-3"></div>
+            <div class="particle particle-4"></div>
+            <div class="particle particle-5"></div>
+        </div>
+    </section>
+
+    <!-- Simple How to Use Section -->
+    <section class="how-to-add" id="how-to-add">
+        <div class="container">
+            <h2>How to <span class="highlight">Install</span> & Use</h2>
+            <p class="section-intro">Get started with the Water Eject iOS Shortcut in just a few simple steps:</p>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Download</h3>
+                        <p>Tap the "Add to Shortcuts" button above. It will open directly in your Shortcuts app.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Install</h3>
+                        <p>Tap "Add Shortcut" when prompted. Enable "Allow Untrusted Shortcuts" in Settings if needed.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Use</h3>
+                        <p>Run it from Shortcuts app or say "Hey Siri, Water Eject" for hands-free activation.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Enjoy</h3>
+                        <p>Your iPhone speakers are now clear! Add to home screen for even faster access.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="tech-circles">
+            <div class="circle circle-1"></div>
+            <div class="circle circle-2"></div>
+            <div class="circle circle-3"></div>
+        </div>
+    </section>
+
+    <!-- Simple FAQ Section -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <h2 class="section-title">Quick <span class="highlight">Questions</span></h2>
+            <div class="faq-item">
+                <h3>How do I install the iOS Shortcut?</h3>
+                <div>
+                    <p>Simply tap the "Add to Shortcuts" button above, and it will open in your Shortcuts app. Tap "Add Shortcut" to install it.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <h3>Can I use Siri to activate it?</h3>
+                <div>
+                    <p>Yes! Just say "Hey Siri, Water Eject" to activate it hands-free. Perfect for when your phone is wet.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <h3>Is this safe for my iPhone?</h3>
+                <div>
+                    <p>Absolutely! This shortcut uses the same 165Hz frequency that Apple uses in their Apple Watch water ejection feature.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <h3>Does it work offline?</h3>
+                <div>
+                    <p>Yes, once installed, the shortcut works completely offline. No internet connection required.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="tech-circles footer-circles">
+            <div class="circle circle-1"></div>
+            <div class="circle circle-2"></div>
+            <div class="circle circle-3"></div>
+        </div>
+        <div class="container">
+            <div class="footer-logo">
+                <div class="footer-logo-wrapper">
+                    <img src="images/logo.svg" alt="Water Eject">
+                    <span class="footer-title">Water Eject</span>
+                </div>
+                <p>Remove water from iPhone speakers using sound frequencies. Quick, safe, and effective solution for water-damaged devices.</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="Twitter"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 5.8c-.7.3-1.5.5-2.4.6.8-.5 1.5-1.3 1.8-2.3-.8.5-1.7.8-2.6 1-.7-.8-1.8-1.3-3-1.3-2.3 0-4.1 1.8-4.1 4 0 .3 0 .6.1.9-3.4-.2-6.4-1.8-8.4-4.2-.4.6-.6 1.3-.6 2 0 1.4.7 2.6 1.8 3.3-.7 0-1.3-.2-1.9-.5v.1c0 2 1.4 3.6 3.3 4-.3.1-.7.1-1.1.1-.3 0-.5 0-.8-.1.5 1.6 2 2.8 3.8 2.8-1.4 1.1-3.2 1.8-5.1 1.8-.3 0-.7 0-1-.1 1.8 1.2 4 1.8 6.3 1.8 7.5 0 11.7-6.3 11.7-11.7v-.5c.8-.6 1.5-1.3 2-2.1z" fill="currentColor"/></svg></a>
+                    <a href="#" aria-label="GitHub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.22.66-.48v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0012 2z" fill="currentColor"/></svg></a>
+                    <a href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2c2.717 0 3.056.01 4.122.06 1.065.05 1.79.217 2.428.465.66.254 1.216.598 1.772 1.153.509.5.902 1.105 1.153 1.772.247.637.415 1.363.465 2.428.047 1.066.06 1.405.06 4.122 0 2.717-.01 3.056-.06 4.122-.05 1.065-.218 1.79-.465 2.428a4.883 4.883 0 01-1.153 1.772c-.5.508-1.105.902-1.772 1.153-.637.247-1.363.415-2.428.465-1.066.047-1.405.06-4.122.06-2.717 0-3.056-.01-4.122-.06-1.065-.05-1.79-.218-2.428-.465a4.91 4.91 0 01-1.772-1.153 4.904 4.904 0 01-1.153-1.772c-.247-.637-.415-1.363-.465-2.428C2.013 15.056 2 14.717 2 12c0-2.717.01-3.056.06-4.122.05-1.066.217-1.79.465-2.428.247-.67.642-1.276 1.153-1.772a4.91 4.91 0 011.772-1.153c.637-.247 1.362-.415 2.428-.465C8.944 2.013 9.283 2 12 2zm0 5a5 5 0 100 10 5 5 0 000-10zm0 8.25a3.25 3.25 0 110-6.5 3.25 3.25 0 010 6.5zm5.25-9.25a1.25 1.25 0 100 2.5 1.25 1.25 0 000-2.5z" fill="currentColor"/></svg></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <div class="container">
+                <p><span class="copyright-symbol">&copy;</span> 2025 Water Eject</p>
+                <div class="footer-links-mini">
+                    <a href="privacy-policy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms & Conditions</a>
+                    <a href="contact.html">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top button -->
+    <a href="#shortcut-download" class="back-to-top">
+        <span class="arrow">↑</span>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+</html>

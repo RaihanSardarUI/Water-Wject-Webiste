@@ -1,0 +1,20 @@
+name = "water-eject"
+compatibility_date = "2023-06-15"
+main = "./functions/_middleware.js"
+
+[site]
+bucket = "./"
+
+[build]
+command = ""
+upload.format = "directory"
+
+[functions]
+directory = "functions"
+
+[env.production]
+route = "watereject.com.co/*"
+zone_id = ""  # You'll need to add your Cloudflare zone ID here
+
+[env.staging]
+route = "staging.watereject.com.co/*" 

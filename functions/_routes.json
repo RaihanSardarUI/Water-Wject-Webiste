@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "include": ["/*"],
+  "exclude": [
+    "/images/*",
+    "/audio/*",
+    "/*.css",
+    "/*.js",
+    "/*.svg",
+    "/*.webp",
+    "/*.jpg",
+    "/*.jpeg",
+    "/*.png",
+    "/*.gif",
+    "/*.ico"
+  ]
+} 

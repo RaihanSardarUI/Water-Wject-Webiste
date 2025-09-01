@@ -1,0 +1,28 @@
+{
+  "name": "water-eject",
+  "version": "1.0.0",
+  "description": "Water Eject - Remove water from iPhone speakers using sound frequencies",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "wrangler pages dev ./ --port 8788",
+    "deploy": "wrangler pages publish ./ --project-name=water-eject",
+    "deploy:prod": "wrangler pages publish ./ --project-name=water-eject --branch=main",
+    "deploy:staging": "wrangler pages publish ./ --project-name=water-eject --branch=staging"
+  },
+  "keywords": [
+    "water-eject",
+    "iphone",
+    "speaker",
+    "water-removal",
+    "ios-shortcut"
+  ],
+  "author": "Water Eject Team",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "wrangler": "^3.0.0"
+  }
+} 

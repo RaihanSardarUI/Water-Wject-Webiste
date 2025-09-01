@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://watereject.com/</loc>
+    <loc>https://watereject.com.co/</loc>
     <lastmod>2025-06-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://watereject.com/privacy-policy.html</loc>
+    <loc>https://watereject.com.co/privacy-policy.html</loc>
     <lastmod>2025-06-15</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://watereject.com/terms.html</loc>
+    <loc>https://watereject.com.co/terms.html</loc>
     <lastmod>2025-06-15</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://watereject.com/contact.html</loc>
+    <loc>https://watereject.com.co/contact.html</loc>
     <lastmod>2025-06-15</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>

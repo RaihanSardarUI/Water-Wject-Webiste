@@ -1,6 +1,6 @@
 User-agent: *
 Allow: /
-Sitemap: https://watereject.com/sitemap.xml
+Sitemap: https://watereject.com.co/sitemap.xml
 
 # Disallow any potential future admin areas
 User-agent: *
